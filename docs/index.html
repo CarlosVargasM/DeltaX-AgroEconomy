@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeltaX · AgroEconomy</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="./">Delta<span>X</span> <small>AgroEconomy</small></a><button id="language" type="button" lang="en">English</button></header>
+<main>
+  <p class="eyebrow" data-text="demo"></p>
+  <h1 data-text="title"></h1>
+  <p class="intro" data-text="intro"></p>
+  <div class="filters">
+    <label><span data-text="scale"></span><select id="scale"></select></label>
+    <label><span data-text="area"></span><select id="area"></select></label>
+    <label><span data-text="period"></span><select id="period"></select></label>
+    <label><span data-text="kind"></span><select id="kind"></select></label>
+  </div>
+  <div class="cards" id="totals" aria-live="polite"></div>
+  <section>
+    <h2 data-text="trend"></h2>
+    <div id="chart"></div>
+  </section>
+  <section>
+    <h2 data-text="family"></h2>
+    <p id="family"></p>
+  </section>
+  <section>
+    <div class="section-heading"><h2 data-text="detail"></h2><button id="export" type="button" data-text="export"></button></div>
+    <p id="empty" data-text="empty" hidden></p>
+    <div class="table-wrap" tabindex="0"><table>
+      <thead><tr><th data-text="period"></th><th data-text="phase"></th><th data-text="crop"></th><th data-text="revenueCents"></th><th data-text="costCents"></th><th data-text="marginCents"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+  <footer id="metadata"></footer>
+</main>
+<script type="module" src="panel.mjs"></script>
+</html>
