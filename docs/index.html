@@ -1,38 +1,31 @@
 <!doctype html>
 <html lang="es">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeltaX · AgroEconomy</title>
-<link rel="stylesheet" href="style.css">
-<header><a href="./">Delta<span>X</span> <small>AgroEconomy</small></a><button id="language" type="button" lang="en">English</button></header>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Economía agrícola</title>
+<link rel="stylesheet" href="terminal/style.css">
+<script type="module" src="terminal/app.mjs"></script>
+<script type="module" src="terminal/national-series-ui.mjs"></script>
+</head>
+<body data-project="AgroEconomy" data-columns="territorio,cultivo,fecha,produccion_kg,precio_kg,ventas_registradas,fuente">
 <main>
-  <p class="eyebrow" data-text="demo"></p>
-  <h1 data-text="title"></h1>
-  <p class="intro" data-text="intro"></p>
-  <div class="filters">
-    <label><span data-text="scale"></span><select id="scale"></select></label>
-    <label><span data-text="area"></span><select id="area"></select></label>
-    <label><span data-text="period"></span><select id="period"></select></label>
-    <label><span data-text="kind"></span><select id="kind"></select></label>
-  </div>
-  <div class="cards" id="totals" aria-live="polite"></div>
-  <section>
-    <h2 data-text="trend"></h2>
-    <div id="chart"></div>
-  </section>
-  <section>
-    <h2 data-text="family"></h2>
-    <p id="family"></p>
-  </section>
-  <section>
-    <div class="section-heading"><h2 data-text="detail"></h2><button id="export" type="button" data-text="export"></button></div>
-    <p id="empty" data-text="empty" hidden></p>
-    <div class="table-wrap" tabindex="0"><table>
-      <thead><tr><th data-text="period"></th><th data-text="phase"></th><th data-text="crop"></th><th data-text="revenueCents"></th><th data-text="costCents"></th><th data-text="marginCents"></th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table></div>
-  </section>
-  <footer id="metadata"></footer>
-</main>
-<script type="module" src="panel.mjs"></script>
+<header><img class="torogoz" src="terminal/torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Economía agrícola</h1><span class="terminal-status">AGROECONOMY / 4 PAÍSES / WDI</span></header>
+<form>
+<p>Registra lotes sin duplicados. Moneda local y kg. Conserva fecha y fuente por registro.</p>
+<div class="controls">
+<label>País<select id="country"><option>El Salvador</option><option>Perú</option><option>República Dominicana</option><option>Panamá</option></select></label>
+<label>Archivo de campo<input type="file" id="file" accept=".csv,text/csv" required></label>
+<button>Analizar</button>
+</div>
+<p>CSV UTF-8 separado por comas, con punto decimal. Encabezados <code>territorio,cultivo,fecha,produccion_kg,precio_kg,ventas_registradas,fuente</code>.</p>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button></p>
+</section>
+<section aria-labelledby="wdi-title"><h2 id="wdi-title">Indicadores nacionales — Banco Mundial</h2><p>Consulta directa del país seleccionado. Datos nacionales, no estimaciones de una parcela ni resultados propios del programa.</p><div class="controls"><label>Indicador<select id="wdi-indicator"></select></label><label>Desde (año)<input id="wdi-start" type="number" min="1960" value="2015"></label><label>Hasta (año)<input id="wdi-end" type="number" min="1960" value="2025"></label><button type="button" id="wdi-query">Consultar fuente oficial</button><button type="button" id="wdi-export" disabled>Exportar serie</button></div><p><output id="wdi-status" aria-live="polite"></output></p><div class="scroll"><table><thead><tr><th>Año</th><th>Valor</th><th>Unidad</th></tr></thead><tbody id="wdi-rows"></tbody></table></div></section>
+<footer><a href="legacy.html">Panel anterior de margen agrícola (demo)</a></footer></main>
+</body>
 </html>

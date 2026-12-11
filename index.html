@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Economía agrícola</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+<script type="module" src="national-series-ui.mjs"></script>
+</head>
+<body data-project="AgroEconomy" data-columns="territorio,cultivo,fecha,produccion_kg,precio_kg,ventas_registradas,fuente">
+<main>
+<header><img class="torogoz" src="torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Economía agrícola</h1><span class="terminal-status">AGROECONOMY / 4 PAÍSES / WDI</span></header>
+<form>
+<p>Registra lotes sin duplicados. Moneda local y kg. Conserva fecha y fuente por registro.</p>
+<div class="controls">
+<label>País<select id="country"><option>El Salvador</option><option>Perú</option><option>República Dominicana</option><option>Panamá</option></select></label>
+<label>Archivo de campo<input type="file" id="file" accept=".csv,text/csv" required></label>
+<button>Analizar</button>
+</div>
+<p>CSV UTF-8 separado por comas, con punto decimal. Encabezados <code>territorio,cultivo,fecha,produccion_kg,precio_kg,ventas_registradas,fuente</code>.</p>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button></p>
+</section>
+<section aria-labelledby="wdi-title"><h2 id="wdi-title">Indicadores nacionales — Banco Mundial</h2><p>Consulta directa del país seleccionado. Datos nacionales, no estimaciones de una parcela ni resultados propios del programa.</p><div class="controls"><label>Indicador<select id="wdi-indicator"></select></label><label>Desde (año)<input id="wdi-start" type="number" min="1960" value="2015"></label><label>Hasta (año)<input id="wdi-end" type="number" min="1960" value="2025"></label><button type="button" id="wdi-query">Consultar fuente oficial</button><button type="button" id="wdi-export" disabled>Exportar serie</button></div><p><output id="wdi-status" aria-live="polite"></output></p><div class="scroll"><table><thead><tr><th>Año</th><th>Valor</th><th>Unidad</th></tr></thead><tbody id="wdi-rows"></tbody></table></div></section>
+<footer><a href="docs/legacy.html">Panel anterior de margen agrícola (demo)</a></footer></main>
+</body>
+</html>
