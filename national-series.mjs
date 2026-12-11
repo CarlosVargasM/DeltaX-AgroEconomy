@@ -1,6 +1,6 @@
 // World Bank WDI national series: no parcel-level inference.
 export const indicators=[["NV.AGR.TOTL.CD","Valor agregado de agricultura, silvicultura y pesca","USD corrientes"],["NV.AGR.TOTL.ZS","Valor agregado sectorial como proporción del PIB","%"],["NV.AGR.TOTL.KD.ZG","Crecimiento real anual del valor agregado sectorial","%"]];
-export const countries={'El Salvador':'SLV','República Dominicana':'DOM','Perú':'PER'};
+export const countries={'El Salvador':'SLV','República Dominicana':'DOM','Perú':'PER','Panamá':'PAN'};
 export function queryUrl(country,indicator,start,end,page=1){
  const iso=countries[country];
  if(!iso||!indicators.some(x=>x[0]===indicator))throw Error('País o indicador no admitido');
