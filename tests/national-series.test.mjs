@@ -11,3 +11,5 @@ test('rejects wrong country, invalid year and failed response',async()=>{
  await assert.rejects(()=>fetchSeries(options,async()=>({ok:false,status:503})),/503/);
  await assert.rejects(()=>fetchSeries(options,async()=>({ok:true,json:async()=>[{page:1,pages:1},[{countryiso3code:'SLV',indicator:{id:indicator},date:'2020',value:5}]]})),/Registro inesperado/);
 });
+
+test('four country codes',()=>{for(const [country,code] of [['El Salvador','SLV'],['Perú','PER'],['República Dominicana','DOM'],['Panamá','PAN']])assert.ok(queryUrl(country,indicator,2020,2022).includes('/country/'+code+'/'));});
