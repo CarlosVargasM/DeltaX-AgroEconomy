@@ -1,0 +1,863 @@
+[
+  {
+    "id": "CO2",
+    "area": "Medición ambiental",
+    "decision": "Decidir cuándo ventilar y verificar si la medida reduce la concentración.",
+    "kpis": [
+      "Concentración ppm",
+      "Tendencia 15 min",
+      "Exceso acumulado",
+      "Lectura válida"
+    ],
+    "panels": [
+      {
+        "title": "Sensor en tiempo real",
+        "kind": "time",
+        "detail": "ppm y límites configurados; detección de picos y respuesta a ventilación"
+      },
+      {
+        "title": "Panal de sala",
+        "kind": "hex",
+        "detail": "zonas con sensores; sin interpolar una sola lectura"
+      },
+      {
+        "title": "Exposición acumulada",
+        "kind": "bar",
+        "detail": "minutos sobre umbral por intervalo"
+      },
+      {
+        "title": "Episodios y medidas",
+        "kind": "table",
+        "detail": "inicio, duración, máxima, acción y recuperación"
+      },
+      {
+        "title": "Calidad del sensor",
+        "kind": "quality",
+        "detail": "estado, calibración, pérdida de señal y latencia"
+      }
+    ],
+    "alerts": "Exceso sostenido sobre umbral contextual, sensor desconectado, recuperación tras ventilación",
+    "source": "Sensor NDIR; metadatos de sala y ventilación; norma aplicable",
+    "limits": "No confundir concentración ambiental con emisiones o créditos."
+  },
+  {
+    "id": "AgroEconomy",
+    "area": "Economía agrícola",
+    "decision": "Detectar territorios y cultivos donde cambian los ingresos, productividad y márgenes.",
+    "kpis": [
+      "Valor producido",
+      "Margen bruto",
+      "Rendimiento",
+      "Cambio real"
+    ],
+    "panels": [
+      {
+        "title": "Mercados y valor",
+        "kind": "time",
+        "detail": "producción, valor y precios; base 100 y variación real"
+      },
+      {
+        "title": "Panal económico",
+        "kind": "hex",
+        "detail": "valor o margen por territorio según resolución de fuente"
+      },
+      {
+        "title": "Descomposición de margen",
+        "kind": "waterfall",
+        "detail": "precio × volumen menos costos variables; separar moneda y período"
+      },
+      {
+        "title": "Comparativo y señales",
+        "kind": "table",
+        "detail": "rankings, cambios interanuales y brecha de productividad"
+      },
+      {
+        "title": "Relación rendimiento-precio",
+        "kind": "scatter",
+        "detail": "dispersión por cultivo con observaciones comparables"
+      }
+    ],
+    "alerts": "Contracción real, caída de rendimiento, margen negativo o mejora material; umbrales ajustables",
+    "source": "WDI/FAOSTAT; registros de producción, precios y costos; unidades y monedas",
+    "limits": "Indicadores nacionales no equivalen a márgenes de cooperativas."
+  },
+  {
+    "id": "Climate",
+    "area": "Inteligencia climática",
+    "decision": "Comprender cambios históricos y exposición climática antes de planificar.",
+    "kpis": [
+      "Lluvia acumulada",
+      "Anomalía térmica",
+      "Meses secos",
+      "Cobertura"
+    ],
+    "panels": [
+      {
+        "title": "Clima histórico",
+        "kind": "time",
+        "detail": "serie mensual con referencia y banda de variabilidad"
+      },
+      {
+        "title": "Panal de anomalías",
+        "kind": "hex",
+        "detail": "celdas observadas con resolución y fecha"
+      },
+      {
+        "title": "Estacionalidad",
+        "kind": "heat",
+        "detail": "mes × año; lluvia, temperatura y anomalía"
+      },
+      {
+        "title": "Distribución climática",
+        "kind": "distribution",
+        "detail": "percentiles mensuales y extremos históricos"
+      },
+      {
+        "title": "Eventos relevantes",
+        "kind": "table",
+        "detail": "magnitud, período, localidad, referencia y cobertura"
+      }
+    ],
+    "alerts": "Anomalías persistentes; extremos frente a referencia documentada",
+    "source": "NASA POWER, estaciones, modelos comparables; climatología y resolución",
+    "limits": "Distinguir observación, reanálisis y modelo."
+  },
+  {
+    "id": "Forecast",
+    "area": "Predicción agrícola",
+    "decision": "Elegir decisiones de siembra, cosecha, riego y comercialización bajo incertidumbre.",
+    "kpis": [
+      "Producción P50",
+      "Rendimiento P10–P90",
+      "Ingreso esperado",
+      "Ventana de acción"
+    ],
+    "panels": [
+      {
+        "title": "Pronóstico productivo",
+        "kind": "fan",
+        "detail": "horizonte de cosecha y cuantiles P10/P50/P90 calibrados"
+      },
+      {
+        "title": "Panal predictivo",
+        "kind": "hex",
+        "detail": "riesgo o rendimiento proyectado por parcela y horizonte"
+      },
+      {
+        "title": "Escenarios de producción",
+        "kind": "bar",
+        "detail": "seco, central y húmedo; costos e ingresos bajo supuestos"
+      },
+      {
+        "title": "Calendario de decisiones",
+        "kind": "timeline",
+        "detail": "siembra, riego y cosecha; ventana y acción sugerida"
+      },
+      {
+        "title": "Comparación de modelos",
+        "kind": "table",
+        "detail": "error, habilidad, actualización y supuestos"
+      }
+    ],
+    "alerts": "Probabilidad de incumplir umbral productivo, ventana adversa, incertidumbre elevada",
+    "source": "Pronósticos meteorológicos, historial de cosechas, fenología, precios y modelos de cultivo",
+    "limits": "No emitir probabilidades sin calibración y validación retrospectiva."
+  },
+  {
+    "id": "FoodSecurity",
+    "area": "Seguridad alimentaria",
+    "decision": "Priorizar comunidades con deterioro de acceso, disponibilidad y nutrición.",
+    "kpis": [
+      "Acceso",
+      "Disponibilidad",
+      "Asequibilidad",
+      "Nutrición"
+    ],
+    "panels": [
+      {
+        "title": "Evolución de inseguridad",
+        "kind": "time",
+        "detail": "prevalencias comparables, con intervalo de confianza si existe"
+      },
+      {
+        "title": "Panal de vulnerabilidad",
+        "kind": "hex",
+        "detail": "unidad territorial real; supresión de celdas pequeñas"
+      },
+      {
+        "title": "Balance de alimentos",
+        "kind": "waterfall",
+        "detail": "producción + entradas − salidas − pérdidas frente a necesidad"
+      },
+      {
+        "title": "Asequibilidad y acceso",
+        "kind": "distribution",
+        "detail": "costo de canasta frente a presupuesto; hogares ponderados si procede"
+      },
+      {
+        "title": "Prioridad territorial",
+        "kind": "table",
+        "detail": "señal, población expuesta, cobertura, fuente y acción"
+      }
+    ],
+    "alerts": "Deterioro material de acceso o disponibilidad; evitar clasificación IPC no autorizada",
+    "source": "FAO/FIES, WFP/HDX, encuestas y balances autorizados",
+    "limits": "No exponer microdatos ni confundir FIES con asequibilidad."
+  },
+  {
+    "id": "Risk",
+    "area": "Riesgo territorial",
+    "decision": "Priorizar mitigación según amenaza, exposición y vulnerabilidad.",
+    "kpis": [
+      "Amenaza",
+      "Exposición",
+      "Pérdida esperada",
+      "Confianza"
+    ],
+    "panels": [
+      {
+        "title": "Matriz de riesgo",
+        "kind": "matrix",
+        "detail": "probabilidad × impacto según metodología documentada"
+      },
+      {
+        "title": "Panal multiamenaza",
+        "kind": "hex",
+        "detail": "amenazas por unidad, activos expuestos y vulnerabilidad"
+      },
+      {
+        "title": "Escenarios de pérdidas",
+        "kind": "fan",
+        "detail": "distribución de pérdidas solo si existe modelo calibrado"
+      },
+      {
+        "title": "Contribución al riesgo",
+        "kind": "bar",
+        "detail": "descomponer amenazas, exposición y sensibilidad"
+      },
+      {
+        "title": "Registro de decisiones",
+        "kind": "table",
+        "detail": "riesgo, responsable, tratamiento, fecha y riesgo residual"
+      }
+    ],
+    "alerts": "Riesgo que supera tolerancia; pérdida de control; incertidumbre insuficiente",
+    "source": "Clima, población, cultivos, amenazas, infraestructura y evaluación de campo",
+    "limits": "No convertir indicadores estructurales en probabilidad automática."
+  },
+  {
+    "id": "Insurance",
+    "area": "Protección financiera",
+    "decision": "Evaluar pérdidas y brechas de protección sin sustituir la póliza.",
+    "kpis": [
+      "Pérdida física",
+      "Pérdida económica",
+      "Pago estimado",
+      "Brecha sin cubrir"
+    ],
+    "panels": [
+      {
+        "title": "Curva de indemnización",
+        "kind": "time",
+        "detail": "merma frente a pérdida, deducible, límite y pago"
+      },
+      {
+        "title": "Panal de daños",
+        "kind": "hex",
+        "detail": "geometría verificada y evidencia vinculada"
+      },
+      {
+        "title": "Descomposición de cobertura",
+        "kind": "waterfall",
+        "detail": "pérdida, deducible, límites y saldo no cubierto"
+      },
+      {
+        "title": "Escenarios de cobertura",
+        "kind": "bar",
+        "detail": "sensibilidad a merma y términos contractuales"
+      },
+      {
+        "title": "Expediente y trazabilidad",
+        "kind": "table",
+        "detail": "parcela, póliza, evidencia y estado pericial"
+      }
+    ],
+    "alerts": "Daño verificado, brecha de cobertura o evidencia insuficiente",
+    "source": "Rendimientos, precios, términos de póliza, evidencias de campo/MRV",
+    "limits": "Simulación no vinculante; privacidad contractual."
+  },
+  {
+    "id": "MarketAccess",
+    "area": "Acceso a mercados",
+    "decision": "Identificar mercados, precios netos y oportunidades de venta.",
+    "kpis": [
+      "Precio comparable",
+      "Variación mensual",
+      "Margen de entrega",
+      "Mercados"
+    ],
+    "panels": [
+      {
+        "title": "Precios comparables",
+        "kind": "time",
+        "detail": "series por producto, unidad, moneda, mercado y tipo de precio"
+      },
+      {
+        "title": "Panal comercial",
+        "kind": "hex",
+        "detail": "ubicación de mercados o zonas con datos; sin ubicaciones inventadas"
+      },
+      {
+        "title": "Dispersión de precios",
+        "kind": "distribution",
+        "detail": "rango y percentiles entre mercados comparables"
+      },
+      {
+        "title": "Precio neto",
+        "kind": "waterfall",
+        "detail": "oferta menos costos logísticos para mismo volumen"
+      },
+      {
+        "title": "Oportunidades",
+        "kind": "table",
+        "detail": "comprador, demanda, volumen, precio neto y evidencia"
+      }
+    ],
+    "alerts": "Brecha de precio neto positiva, caída material o ruptura de abastecimiento",
+    "source": "WFP/HDX, precios oficiales, ofertas y costos de transporte autorizados",
+    "limits": "Precio publicado no es oferta garantizada; no mezclar unidades."
+  },
+  {
+    "id": "WFP",
+    "area": "Inteligencia para acción humanitaria",
+    "decision": "Priorizar intervención y medir resultados en productores, hogares y comunidades.",
+    "kpis": [
+      "Hogares en riesgo",
+      "Necesidad priorizada",
+      "Cobertura",
+      "Resultados"
+    ],
+    "panels": [
+      {
+        "title": "Evolución de vulnerabilidad",
+        "kind": "time",
+        "detail": "indicadores de acceso, clima y producción; línea base"
+      },
+      {
+        "title": "Panal de intervención",
+        "kind": "hex",
+        "detail": "cobertura y necesidades a escala segura"
+      },
+      {
+        "title": "Brechas de atención",
+        "kind": "bar",
+        "detail": "necesidad frente a cobertura de intervención"
+      },
+      {
+        "title": "Ruta de impacto",
+        "kind": "timeline",
+        "detail": "alerta, acción, seguimiento, resultado"
+      },
+      {
+        "title": "Cartera territorial",
+        "kind": "table",
+        "detail": "prioridad, evidencia, intervención, responsable, costo y resultado"
+      }
+    ],
+    "alerts": "Necesidad alta sin cobertura o deterioro; seguimiento de acciones",
+    "source": "FoodSecurity, EarlyWarning, Risk, Field, Financial Passport y registros autorizados",
+    "limits": "No sumar hogares duplicados; no implica aval del PMA."
+  },
+  {
+    "id": "EarlyWarning",
+    "area": "Alerta temprana",
+    "decision": "Actuar antes de que una amenaza se materialice.",
+    "kpis": [
+      "Alertas activas",
+      "Ventana disponible",
+      "Población expuesta",
+      "Acciones pendientes"
+    ],
+    "panels": [
+      {
+        "title": "Horizonte de amenazas",
+        "kind": "timeline",
+        "detail": "fecha probable, anticipación, vigencia y confianza"
+      },
+      {
+        "title": "Panal de alerta",
+        "kind": "hex",
+        "detail": "zonas afectadas con regla y resolución"
+      },
+      {
+        "title": "Severidad y exposición",
+        "kind": "matrix",
+        "detail": "magnitud × exposición; prioridades justificadas"
+      },
+      {
+        "title": "Evolución y umbral",
+        "kind": "time",
+        "detail": "observaciones, pronósticos y línea de activación"
+      },
+      {
+        "title": "Cola de acción",
+        "kind": "table",
+        "detail": "alerta, fuente, responsable, medida, plazo y cierre"
+      }
+    ],
+    "alerts": "Umbral de acción superado, agravamiento o datos críticos ausentes",
+    "source": "Forecast, Climate, Risk y observaciones verificadas; protocolos locales",
+    "limits": "Alertas exploratorias no son avisos oficiales."
+  },
+  {
+    "id": "Soil",
+    "area": "Inteligencia del suelo",
+    "decision": "Elegir prácticas de manejo según limitaciones y degradación.",
+    "kpis": [
+      "Humedad",
+      "Carbono orgánico",
+      "Erosión",
+      "Capacidad productiva"
+    ],
+    "panels": [
+      {
+        "title": "Perfil del suelo",
+        "kind": "profile",
+        "detail": "profundidad, textura, carbono y humedad; unidades e incertidumbre"
+      },
+      {
+        "title": "Panal edáfico",
+        "kind": "hex",
+        "detail": "celdas por resolución original y profundidad seleccionada"
+      },
+      {
+        "title": "Restricciones productivas",
+        "kind": "bar",
+        "detail": "limitantes respecto a cultivo y suelo"
+      },
+      {
+        "title": "Cambios de humedad",
+        "kind": "time",
+        "detail": "historial observado o modelado y umbral agronómico"
+      },
+      {
+        "title": "Plan de manejo",
+        "kind": "table",
+        "detail": "limitación, evidencia, medida y seguimiento"
+      }
+    ],
+    "alerts": "Déficit o exceso de humedad, erosión, degradación o muestreo insuficiente",
+    "source": "SoilGrids, cartografía, muestras de laboratorio y humedad remota",
+    "limits": "Un modelo de suelo no sustituye muestreo de parcela."
+  },
+  {
+    "id": "Water",
+    "area": "Inteligencia hídrica",
+    "decision": "Planificar riego y recursos ante déficit y estrés hídrico.",
+    "kpis": [
+      "Balance hídrico",
+      "Necesidad de riego",
+      "Estrés",
+      "Disponibilidad"
+    ],
+    "panels": [
+      {
+        "title": "Balance y demanda",
+        "kind": "time",
+        "detail": "precipitación, ET₀, demanda y disponibilidad en unidades compatibles"
+      },
+      {
+        "title": "Panal hídrico",
+        "kind": "hex",
+        "detail": "cuencas, celdas o pozos con ubicación verificada"
+      },
+      {
+        "title": "Presupuesto de agua",
+        "kind": "waterfall",
+        "detail": "entradas, extracciones, pérdidas y almacenamiento"
+      },
+      {
+        "title": "Riesgo estacional",
+        "kind": "heat",
+        "detail": "mes × territorio; disponibilidad frente a demanda"
+      },
+      {
+        "title": "Fuentes y decisiones",
+        "kind": "table",
+        "detail": "pozo, lluvia, confiabilidad, prioridad, medida"
+      }
+    ],
+    "alerts": "Déficit persistente, demanda no cubierta o extracción por encima de autorización",
+    "source": "AQUASTAT, lluvia, inventarios de pozos, caudal y datos de riego",
+    "limits": "Lluvia−ET₀ no equivale a balance completo del suelo o acuífero."
+  },
+  {
+    "id": "TerritorialImpact",
+    "area": "Impacto económico y comunitario",
+    "decision": "Medir cómo se distribuye el valor agrícola y quién se beneficia.",
+    "kpis": [
+      "Valor distribuido",
+      "Productores",
+      "Hogares únicos",
+      "Cobertura"
+    ],
+    "panels": [
+      {
+        "title": "Distribución de valor",
+        "kind": "waterfall",
+        "detail": "ingresos, costos y distribución documentada sin doble conteo"
+      },
+      {
+        "title": "Panal de influencia",
+        "kind": "hex",
+        "detail": "alcance geográfico con población y cobertura verificadas"
+      },
+      {
+        "title": "Distribución de beneficios",
+        "kind": "distribution",
+        "detail": "participación por grupos; agregación segura"
+      },
+      {
+        "title": "Evolución de impacto",
+        "kind": "time",
+        "detail": "línea base y seguimiento de indicadores"
+      },
+      {
+        "title": "Beneficiarios y resultados",
+        "kind": "table",
+        "detail": "unidad, resultado, método, cobertura y evidencia"
+      }
+    ],
+    "alerts": "Concentración de beneficios, hogares sin cobertura, cambio material o doble conteo",
+    "source": "AgroEconomy, Field, WFP, registros comunitarios y metodología de atribución",
+    "limits": "Distinguir contribución, atribución y resultados estimados."
+  },
+  {
+    "id": "Biodiversity",
+    "area": "Biodiversidad y restauración",
+    "decision": "Priorizar conservación y detectar deterioro de hábitats.",
+    "kpis": [
+      "Riqueza observada",
+      "Hábitat",
+      "Conectividad",
+      "Esfuerzo de muestreo"
+    ],
+    "panels": [
+      {
+        "title": "Hábitats y especies",
+        "kind": "time",
+        "detail": "observaciones por período, esfuerzo y cobertura"
+      },
+      {
+        "title": "Panal ecológico",
+        "kind": "hex",
+        "detail": "hábitat, corredores, riqueza observada con incertidumbre"
+      },
+      {
+        "title": "Composición",
+        "kind": "bar",
+        "detail": "grupos taxonómicos y estatus documentado"
+      },
+      {
+        "title": "Cambio ecológico",
+        "kind": "heat",
+        "detail": "hábitat × período; no inferir ausencia de falta de registros"
+      },
+      {
+        "title": "Acciones de conservación",
+        "kind": "table",
+        "detail": "especie/hábitat, amenaza, evidencia y prioridad"
+      }
+    ],
+    "alerts": "Pérdida de hábitat, ruptura de corredor, especie amenazada documentada",
+    "source": "GBIF, cartografía ecológica, inventarios, MRV y observación de campo",
+    "limits": "Proteger coordenadas de especies sensibles."
+  },
+  {
+    "id": "Leaf",
+    "area": "Reconocimiento de hojas",
+    "decision": "Identificar candidatos vegetales y decidir si se requiere verificación experta.",
+    "kpis": [
+      "Candidato principal",
+      "Confianza calibrada",
+      "Calidad de foto",
+      "Estado de revisión"
+    ],
+    "panels": [
+      {
+        "title": "Inspección visual",
+        "kind": "image",
+        "detail": "foto original, segmentación y rasgos de hoja"
+      },
+      {
+        "title": "Comparación de referencias",
+        "kind": "image",
+        "detail": "ejemplares candidatos y diferencias morfológicas"
+      },
+      {
+        "title": "Ranking de candidatos",
+        "kind": "bar",
+        "detail": "similitud o probabilidad calibrada, no intercambiables"
+      },
+      {
+        "title": "Rasgos diagnósticos",
+        "kind": "table",
+        "detail": "borde, forma, nervaduras y evidencia"
+      },
+      {
+        "title": "Distribución geográfica",
+        "kind": "hex",
+        "detail": "registros autorizados y rango de referencia si existe"
+      }
+    ],
+    "alerts": "Imagen deficiente, candidatos ambiguos, fuera de distribución o identificación sensible",
+    "source": "Fotos de campo, herbarios, modelos de visión con licencia y evaluación",
+    "limits": "No inferir toxicidad o comestibilidad de una predicción."
+  },
+  {
+    "id": "Field",
+    "area": "Operación de terreno",
+    "decision": "Capturar evidencias confiables incluso sin conexión y resolver inconsistencias.",
+    "kpis": [
+      "Visitas",
+      "Evidencias completas",
+      "Pendientes de sincronía",
+      "Validaciones"
+    ],
+    "panels": [
+      {
+        "title": "Mapa de visitas",
+        "kind": "hex",
+        "detail": "ubicación consentida y estado de verificación"
+      },
+      {
+        "title": "Expediente de campo",
+        "kind": "image",
+        "detail": "foto, fecha, coordenada, cultivo y observación"
+      },
+      {
+        "title": "Flujo de trabajo",
+        "kind": "timeline",
+        "detail": "captura, validación, sincronización y revisión"
+      },
+      {
+        "title": "Calidad de captura",
+        "kind": "bar",
+        "detail": "campos completos, evidencia faltante y errores"
+      },
+      {
+        "title": "Bandeja de casos",
+        "kind": "table",
+        "detail": "registro, responsable, estado, acción y conflicto"
+      }
+    ],
+    "alerts": "Coordenada inválida, evidencia incompleta, conflicto de sincronización",
+    "source": "Captura local PWA, GPS, fotografías, formularios autorizados",
+    "limits": "Privacidad y control de acceso; sincronización explícita."
+  },
+  {
+    "id": "GeoVerify",
+    "area": "Verificación geoespacial",
+    "decision": "Determinar si una evidencia corresponde a la ubicación y fecha declaradas.",
+    "kpis": [
+      "Evidencia válida",
+      "Distancia al polígono",
+      "Fecha verificable",
+      "Conflictos"
+    ],
+    "panels": [
+      {
+        "title": "Inspección cartográfica",
+        "kind": "hex",
+        "detail": "parcela, punto, zona de incertidumbre y límites"
+      },
+      {
+        "title": "Evidencia y metadatos",
+        "kind": "image",
+        "detail": "original y metadatos con procedencia"
+      },
+      {
+        "title": "Pruebas de consistencia",
+        "kind": "matrix",
+        "detail": "geometría, distancia, hora, integridad y metadatos"
+      },
+      {
+        "title": "Historial de revisión",
+        "kind": "timeline",
+        "detail": "recepción, verificación, corrección y decisión"
+      },
+      {
+        "title": "Registro de excepciones",
+        "kind": "table",
+        "detail": "criterio, resultado, soporte y resolución"
+      }
+    ],
+    "alerts": "Punto fuera de parcela, metadatos incompatibles, evidencia alterada o ausente",
+    "source": "GeoJSON oficial, EXIF, registros y hashes autorizados",
+    "limits": "Metadatos por sí solos no garantizan autenticidad."
+  },
+  {
+    "id": "LiDAR",
+    "area": "Terreno tridimensional",
+    "decision": "Entender relieve y escorrentía para decisiones de terreno.",
+    "kpis": [
+      "Elevación",
+      "Pendiente",
+      "Resolución",
+      "Cobertura"
+    ],
+    "panels": [
+      {
+        "title": "Modelo 3D",
+        "kind": "terrain",
+        "detail": "nube de puntos o DEM con órbita, escala y fuente"
+      },
+      {
+        "title": "Panal de pendiente",
+        "kind": "hex",
+        "detail": "resolución del modelo; pendiente y drenaje"
+      },
+      {
+        "title": "Perfil de elevación",
+        "kind": "profile",
+        "detail": "transecto interactivo, distancia y altitud"
+      },
+      {
+        "title": "Distribución de pendientes",
+        "kind": "distribution",
+        "detail": "superficie por rango y unidades"
+      },
+      {
+        "title": "Calidad y uso",
+        "kind": "table",
+        "detail": "resolución, fecha, vacíos y restricciones"
+      }
+    ],
+    "alerts": "Pendiente crítica según uso, vacíos, cambio significativo o baja precisión",
+    "source": "LiDAR autorizado, DEM públicos y metadatos",
+    "limits": "DEM no equivale a levantamiento LiDAR; no inventar puntos."
+  },
+  {
+    "id": "MRV",
+    "area": "Medición, reporte y verificación",
+    "decision": "Demostrar cambios ambientales con evidencia reproducible.",
+    "kpis": [
+      "Biomasa",
+      "Stock de carbono",
+      "Cambio de CO₂e",
+      "Incertidumbre"
+    ],
+    "panels": [
+      {
+        "title": "Histórico ambiental",
+        "kind": "time",
+        "detail": "observaciones mensuales, cobertura, biomasa y carbono con incertidumbre"
+      },
+      {
+        "title": "Panal de medición",
+        "kind": "hex",
+        "detail": "celdas válidas de parcela y máscara de exclusión"
+      },
+      {
+        "title": "Balance de carbono",
+        "kind": "waterfall",
+        "detail": "stock inicial, cambio medido, exclusiones y stock final"
+      },
+      {
+        "title": "Distribución de calidad",
+        "kind": "distribution",
+        "detail": "píxeles válidos, nubes, agua, caminos y otras máscaras"
+      },
+      {
+        "title": "Auditoría de mediciones",
+        "kind": "table",
+        "detail": "escena, fecha, método, área válida y confianza"
+      }
+    ],
+    "alerts": "Datos insuficientes, exclusiones > umbral, cambio anómalo o discrepancia entre fuentes",
+    "source": "Sentinel, GEDI, GEE, registro parcelario y metodología documentada",
+    "limits": "Stock, flujo y créditos son distintos; no certifica créditos."
+  },
+  {
+    "id": "EarthEngine",
+    "area": "Motor geoespacial",
+    "decision": "Adquirir y procesar observaciones reproducibles con control de calidad.",
+    "kpis": [
+      "Escenas elegibles",
+      "Área válida",
+      "Cobertura",
+      "Ejecuciones"
+    ],
+    "panels": [
+      {
+        "title": "Mapa de adquisición",
+        "kind": "hex",
+        "detail": "huellas de escenas, polígonos y máscara por fecha"
+      },
+      {
+        "title": "Comparación espectral",
+        "kind": "image",
+        "detail": "bandas, composición e índices con escala"
+      },
+      {
+        "title": "Pipeline reproducible",
+        "kind": "timeline",
+        "detail": "consulta, máscara, alineación, cálculo, exportación"
+      },
+      {
+        "title": "Calidad de escenas",
+        "kind": "bar",
+        "detail": "nubes, agua, sombra y cobertura válida"
+      },
+      {
+        "title": "Bitácora de procesamiento",
+        "kind": "table",
+        "detail": "identificador, versión, parámetros, error y artefacto"
+      }
+    ],
+    "alerts": "Fallo de proceso, cobertura insuficiente, máscara no válida o versión discordante",
+    "source": "Google Earth Engine, catálogos y credenciales protegidas",
+    "limits": "No presentar catálogo como medición procesada."
+  },
+  {
+    "id": "Satellite",
+    "area": "Disponibilidad y seguimiento satelital",
+    "decision": "Seleccionar escenas útiles y anticipar próximas oportunidades de observación.",
+    "kpis": [
+      "Próximo sobrevuelo",
+      "Escenas útiles",
+      "Cobertura",
+      "Nubosidad"
+    ],
+    "panels": [
+      {
+        "title": "Globo de observación",
+        "kind": "terrain",
+        "detail": "órbitas, huellas y trayectoria; hora y modelo de propagación"
+      },
+      {
+        "title": "Panal de cobertura",
+        "kind": "hex",
+        "detail": "intersección real con parcela y escena"
+      },
+      {
+        "title": "Calendario de adquisición",
+        "kind": "timeline",
+        "detail": "sobrevuelos previstos, escenas publicadas y disponibilidad"
+      },
+      {
+        "title": "Comparación de escenas",
+        "kind": "bar",
+        "detail": "área cubierta, nubes y utilidad según criterio"
+      },
+      {
+        "title": "Catálogo y trazabilidad",
+        "kind": "table",
+        "detail": "satélite, producto, fecha, resolución, enlace y estado"
+      }
+    ],
+    "alerts": "Cobertura baja, exceso de nubes, retraso de publicación o falta de observación",
+    "source": "Catálogos STAC, efemérides autorizadas, Sentinel y geometrías",
+    "limits": "Sobrevuelo previsto no garantiza imagen adquirida ni útil."
+  }
+]
