@@ -11,6 +11,7 @@ function latest(m,c){const y=years(m,c)[0];return {y,x:y===undefined?null:v(m,c,
 function selected(m,c){const y=$('year').value;return y==='latest'?latest(m,c):{y:Number(y),x:v(m,c,Number(y))}}
 const scaled=(m,x)=>finite(x)?x/M[m][2]:null;
 function render(){
+syncDirectControls();
 const m=$('metric').value,country=$('country').value,shown=country==='ALL'?ids:[country],unit=M[m][1];$('unit').textContent=unit;
 $('tiles').innerHTML=ids.map(c=>{let {x,y}=selected(m,c);return '<button class="tile '+(country===c?'active':'')+'" data-c="'+c+'" style="--c:'+C[c][1]+'">'+C[c][0]+'<strong>'+f(scaled(m,x))+'</strong><small>'+unit+' · '+(finite(x)?y:'Sin dato')+'</small></button>'}).join('');
 $('tiles').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('country').value=b.dataset.c;render()});
@@ -34,4 +35,13 @@ async function refresh(){if(busy)return;busy=true;$('refresh').disabled=true;$('
 for(let m of metrics){let o=document.createElement('option');o.value=m;o.textContent=M[m][0];$('metric').append(o);try{let cache=JSON.parse(localStorage.getItem('dx-agro-'+m));if(cache?.data){data[m]=cache.data;provenance[m]='Copia local · '+cache.source}}catch{}}
 $('year').innerHTML='<option value="latest">Último publicado por país</option>'+Array.from({length:end-start+1},(_,i)=>'<option>'+ (end-i)+'</option>').join('');
 for(let id of ['country','metric','year'])$(id).onchange=render;$('refresh').onclick=refresh;$('csv').onclick=()=>{let rows=[['pais','indicador','anio','valor','unidad','fuente']];for(let m of metrics)for(let c of ids)for(let y of years(m,c))rows.push([c,m,y,scaled(m,v(m,c,y)),M[m][1],provenance[m]||'WDI respaldo 2026-12-11']);let csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='DeltaX-AgroEconomy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+const shortLabels={'NV.AGR.TOTL.ZS':'Participación PIB','NV.AGR.TOTL.CD':'Valor agregado','NV.AGR.TOTL.KD.ZG':'Crecimiento real','AG.PRD.CROP.XD':'Producción','AG.YLD.CREL.KG':'Rendimiento','SL.AGR.EMPL.ZS':'Empleo','AG.LND.AGRI.ZS':'Superficie'};
+function createDirectControls(){
+ const groups=[['country','countryControls',[['ALL','REGIONAL'],...ids.map(c=>[c,C[c][0]])]],['metric','metricControls',metrics.map(m=>[m,shortLabels[m]])],['year','yearControls',[['latest','ÚLTIMO'],...Array.from({length:end-start+1},(_,i)=>[String(start+i),String(start+i)])]]];
+ for(const [id,target,items] of groups){$(target).replaceChildren(...items.map(([value,label])=>{const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.value=value;button.title=id==='metric'?M[value][0]:id==='year'&&value==='latest'?'Último año disponible de cada país':label;button.setAttribute('aria-pressed','false');button.onclick=()=>{$(id).value=value;render()};return button}));}
+}
+function syncDirectControls(){for(const [id,target] of [['country','countryControls'],['metric','metricControls'],['year','yearControls']])for(const button of $(target).children){const active=button.dataset.value===$(id).value;button.classList.toggle('chosen',active);button.setAttribute('aria-pressed',String(active));}}
+
+createDirectControls();
 try{initMap()}catch(e){$('mapfallback').textContent='Mapa no disponible: '+e.message}render();refresh();
