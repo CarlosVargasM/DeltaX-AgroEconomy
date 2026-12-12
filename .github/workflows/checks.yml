@@ -16,3 +16,17 @@ jobs:
       - run: python3 -m unittest -v
       - run: node --test test_engine.mjs
       - run: node --check docs/panel.mjs
+
+      - run: node --test tests/national-series.test.mjs tests/regional-series.test.mjs
+      - run: node --input-type=module --check < docs/intelligence.js
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --directory docs >/tmp/deltax-server.log 2>&1 &
+          node tests/connected-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agroeconomy-browser-verification
+          path: verification/agroeconomy-connected.png
+          if-no-files-found: ignore

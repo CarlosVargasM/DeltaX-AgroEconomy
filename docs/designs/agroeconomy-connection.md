@@ -1,0 +1,2 @@
+# AgroEconomy — integración
+Adaptador WDI existente conectado y ampliado a siete indicadores; comparación en año común, mapa nacional con panal, gráficos interactivos y pruebas de navegador con datos reales. El motor de margen previo solo contiene demostraciones; pendiente producción, precio y costo autorizados por cultivo y territorio. No declarar terminado hasta comprobar la ejecución y fuentes.

@@ -61,3 +61,5 @@ footer summary{cursor:pointer;color:#ffb649;list-style-position:inside}
 .dx-critical,.dx-warning{color:#ff9185!important}.dx-watch{color:#ffd07b!important}.dx-positive{color:#79dcb2!important}.dx-missing{color:#81919f!important}
 .signal.dx-critical,.signal.dx-warning{border-left-color:#ff716b;background:#331e24}.signal.dx-watch{border-left-color:#ffb649;background:#29251b}.signal.dx-positive{border-left-color:#79dcb2;background:#142922}.signal.dx-normal,.signal.dx-missing{border-left-color:#465563;background:#141b22}
 .dx-tag{display:block;font-size:9px;font-weight:bold;letter-spacing:.03em}.dx-cell-tag{color:inherit!important;font-weight:bold}.matrix td.dx-critical,.matrix td.dx-warning{background:#331e24}.matrix td.dx-watch{background:#29251b}.matrix td.dx-positive{background:#142922}
+
+#chartInteractive{flex:1;min-height:0;width:100%}#chartMode{flex:none;margin-bottom:3px}#mapLegend{min-height:17px;line-height:1.2}#map .leaflet-control-attribution{font-size:8px}
