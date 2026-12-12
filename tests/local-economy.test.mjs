@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {normalize,filterRows} from '../docs/local-economy.mjs';
+const meta={country:'PER',metric:'credito_agropecuario',source:'https://example.org',institution:'Test',unit:'PEN',definition:'Saldo',level:'Distrito',columns:{territory:'district',period:'year',value:'credit',code:'code'}};
+test('retains territory code, missing and zero separately',()=>{const r=normalize('district,year,credit,code\nA,2025,0,01\nB,2025,NA,02',meta);assert.equal(r.rows[0].value,0);assert.equal(r.rows[1].value,null);assert.equal(filterRows(r,{territory:'01'}).length,1)});
+test('no duplicate aggregation or ambiguous numeric format',()=>{assert.throws(()=>normalize('district,year,credit,code\nA,2025,1,01\nA,2025,2,01',meta));assert.throws(()=>normalize('district,year,credit,code\nA,2025,"1,000",01',meta))});

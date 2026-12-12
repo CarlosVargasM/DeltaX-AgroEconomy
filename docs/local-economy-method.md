@@ -1,0 +1,2 @@
+# Economía agrícola territorial
+Carga explícita de CSV institucional, cinco indicadores autorizados, metadatos, unidades y dimensión originales. Preserva códigos, no imputa ni agrega datos, filtra y exporta. Fuentes candidatas FAO subnacional, MIDAGRI, BCR, ONE, INEC y CEPAL SIAGRO. No se ha conectado automáticamente ningún conjunto nuevo ni comprobado cobertura de valor de suelo, crédito, ganado o explotaciones por cantón; pendiente. No cambia WDI.

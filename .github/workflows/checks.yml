@@ -17,7 +17,7 @@ jobs:
       - run: node --test test_engine.mjs
       - run: node --check docs/panel.mjs
 
-      - run: node --test tests/national-series.test.mjs tests/regional-series.test.mjs
+      - run: node --test tests/national-series.test.mjs tests/regional-series.test.mjs tests/local-economy.test.mjs
       - run: node --input-type=module --check < docs/intelligence.js
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
