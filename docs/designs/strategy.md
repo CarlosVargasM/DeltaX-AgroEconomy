@@ -375,3 +375,7 @@ DeltaX busca transformar datos de agricultura, clima, recursos naturales, econom
 
 ## Estado
 Diseños funcionales de interfaz y requisitos analíticos; no son evidencia de implementación ni de conectividad. Los umbrales específicos deben calibrarse y documentarse antes de activar decisiones operativas.
+
+## Estándar territorial transversal (12-12-2026)
+
+Ámbito obligatorio: El Salvador, Perú, República Dominicana y Panamá. Navegación común DeltaX: País → Región → Municipio → Distrito → Cantón → Comunidad → Parcela. Cantón es etiqueta funcional de la unidad local; no significa equivalencia legal, de superficie o población. Mostrar nombre/tipo oficial, código, padre y versión de límites; omitir niveles inexistentes. La fuente y escala de cada indicador deben permanecer visibles. Morazán, El Salvador, es ejemplo de navegación hacia municipios, distritos y cantones; no copiar cifras nacionales al territorio. Los 21 módulos comparten el contrato de datos y selección territorial. Consultar [territorial-standard.json](territorial-standard.json) para correspondencias y fuentes oficiales. Estándar documentado; implementación y verificación por módulo pendientes.

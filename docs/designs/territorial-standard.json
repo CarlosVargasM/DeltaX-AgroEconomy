@@ -1,0 +1,152 @@
+{
+  "version": "1.0",
+  "countries": [
+    "SLV",
+    "PER",
+    "DOM",
+    "PAN"
+  ],
+  "navigation": [
+    "País",
+    "Región",
+    "Municipio",
+    "Distrito",
+    "Cantón",
+    "Comunidad",
+    "Parcela"
+  ],
+  "note": "Cantón es etiqueta funcional DeltaX de unidad local, no equivalencia jurídica ni estadística. Mantener jerarquía y códigos nativos; omitir niveles que no existan. No atribuir a un territorio valores de un nivel superior. Un centro poblado puede ser núcleo puntual, no polígono.",
+  "countryMappings": {
+    "SLV": {
+      "institution": "BCR/ONEC",
+      "source": "https://onec.bcr.gob.sv/poblacion-y-estadisticas-demograficas/",
+      "native": [
+        [
+          "departamento",
+          "Región"
+        ],
+        [
+          "municipio",
+          "Municipio"
+        ],
+        [
+          "distrito",
+          "Distrito"
+        ],
+        [
+          "cantón",
+          "Cantón"
+        ],
+        [
+          "caserío",
+          "Comunidad"
+        ]
+      ],
+      "versionNote": "Conservar versión pre/post reforma municipal; no equiparar códigos históricos sin concordancia."
+    },
+    "PER": {
+      "institution": "INEI",
+      "source": "https://www.datosabiertos.gob.pe/dataset/ubigeos-c%C3%B3digos-de-ubicaci%C3%B3n-geogr%C3%A1fica-instituto-nacional-de-estad%C3%ADstica-e-inform%C3%A1tica-inei",
+      "localSource": "https://www.gob.pe/24116-consulta-de-centros-poblados",
+      "native": [
+        [
+          "departamento",
+          "Región"
+        ],
+        [
+          "provincia",
+          "Municipio"
+        ],
+        [
+          "distrito",
+          "Distrito"
+        ],
+        [
+          "centro poblado",
+          "Cantón"
+        ]
+      ],
+      "versionNote": "Centro poblado no necesariamente polígono administrativo; conservar tipo de geometría."
+    },
+    "DOM": {
+      "institution": "ONE",
+      "source": "https://www.one.gob.do/catalogo-datos/CENSO_POBLACION_VIVIENDA/BD_XCNPV/Libro_de_c%C3%B3digos_de_base_de_datos_de_Persona_XCNPV.htm",
+      "native": [
+        [
+          "provincia",
+          "Región"
+        ],
+        [
+          "municipio",
+          "Municipio"
+        ],
+        [
+          "distrito municipal",
+          "Distrito"
+        ],
+        [
+          "sección",
+          "Cantón"
+        ],
+        [
+          "barrio/paraje",
+          "Comunidad"
+        ],
+        [
+          "sub-barrio",
+          "Comunidad"
+        ]
+      ],
+      "versionNote": "Distrito municipal no obligatorio en toda ruta; mantener padres nativos."
+    },
+    "PAN": {
+      "institution": "INEC",
+      "source": "https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_CATEGORIA=19&ID_PUBLICACION=1231",
+      "native": [
+        [
+          "provincia/comarca",
+          "Región"
+        ],
+        [
+          "distrito",
+          "Municipio"
+        ],
+        [
+          "corregimiento",
+          "Cantón"
+        ],
+        [
+          "lugar poblado",
+          "Comunidad"
+        ]
+      ],
+      "versionNote": "No crear distrito DeltaX intermedio ficticio; conservar distrito oficial como nombre original."
+    }
+  },
+  "requiredTerritoryFields": [
+    "country_iso3",
+    "native_id",
+    "native_type",
+    "native_name",
+    "parent_native_id",
+    "navigation_label",
+    "boundary_version",
+    "geometry_type",
+    "geometry_source"
+  ],
+  "requiredObservationFields": [
+    "territory_id",
+    "territory_version",
+    "reference_period",
+    "metric",
+    "value",
+    "unit",
+    "source",
+    "source_date",
+    "method",
+    "spatial_resolution",
+    "nature",
+    "coverage"
+  ],
+  "observationRule": "Mostrar dato nacional/departamental como contexto identificado, nunca como estimación del cantón. Los valores locales requieren fuente o método explícito con cobertura espacial válida."
+}
