@@ -1,0 +1,70 @@
+[
+  {
+    "id": "PA-BIOMUSEO-01",
+    "name": "Biomuseo – Museo de la Biodiversidad",
+    "short_name": "Biomuseo",
+    "legal_name": null,
+    "activity": "Conservación, educación ambiental y divulgación científica",
+    "country": "PA",
+    "location": "Calzada de Amador 136, Ancón, distrito de Panamá, provincia de Panamá",
+    "latitude": 8.932083,
+    "longitude": -79.544917,
+    "coordinate_crs": "EPSG:4326",
+    "coordinate_status": "published_study_site_reference_point_not_boundary",
+    "reported_area_ha": 3,
+    "area_scope": "Jardín botánico según estudio científico; no equivale a superficie predial delimitada",
+    "area_status": "reported_not_delimited",
+    "territory_status": "boundary_pending",
+    "territory_id": null,
+    "memberCount": null,
+    "site_type": "museum_botanical_garden",
+    "built_area_m2_reported": 4000,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -79.544917,
+        8.932083
+      ]
+    },
+    "boundary": null,
+    "source_references": [
+      {
+        "url": "https://biomuseo.org/en/",
+        "supports": [
+          "name",
+          "address",
+          "activity"
+        ]
+      },
+      {
+        "url": "https://biomuseo.org/el-biomuseo/",
+        "supports": [
+          "name",
+          "activity"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5345114/",
+        "supports": [
+          "latitude",
+          "longitude",
+          "reported_area_ha"
+        ],
+        "original_coordinates": "8°55'55.5\" N, 79°32'41.7\" W"
+      },
+      {
+        "url": "https://sertv.gob.pa/el-impacto-de-la-biodiversidad-en-un-solo-lugar/",
+        "supports": [
+          "built_area_m2_reported"
+        ]
+      },
+      {
+        "url": "https://www.gacetaoficial.gob.pa/storage/gacetas/2026/07/30568/104012.pdf",
+        "supports": [
+          "location"
+        ]
+      }
+    ],
+    "registered_at": "2026-12-13"
+  }
+]
