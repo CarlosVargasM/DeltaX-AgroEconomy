@@ -119,6 +119,18 @@
         "supports": [
           "osm_geometry.museum"
         ]
+      },
+      {
+        "url": "https://www.caf.com/es/actualidad/noticias/amador-y-el-biomuseo-se-preparan-para-una-transformacion-integral/",
+        "supports": [
+          "2026 technical cooperation for planning new public park"
+        ]
+      },
+      {
+        "url": "https://www.thevisitorpanama.info/edicionthevisitor/revista_actual/thevisitor.pdf#page=3",
+        "supports": [
+          "reported public park project area 7.5 ha, not perimeter"
+        ]
       }
     ],
     "registered_at": "2026-12-13",
@@ -126,7 +138,9 @@
       "original_parcel_ha": 2.941167,
       "original_garden_reported_ha": 3,
       "expanded_forest_inventory_ha": 10.7,
-      "expansion_reported_ha": 7
+      "expansion_reported_ha": 7,
+      "expanded_public_park_reported_ha": 7.5,
+      "scope_warning": "2026 forest inventory covers 10.7 ha; public park project separately reported as 7.5 ha. Historical fiduciary parcels 10 and 11 are not proven to coincide with public park. Do not select geometry by area alone."
     },
     "ready_for_mrv": false,
     "historical_boundary_candidate": "biomuseo-historical-candidate.geojson",
@@ -233,7 +247,8 @@
       "source_file": "biomuseo-osm-features.geojson",
       "license": "ODbL",
       "attribution": "© OpenStreetMap contributors",
-      "expanded_park_coverage_verified": false
+      "expanded_park_coverage_verified": false,
+      "coverage_fraction_of_inventory": 0.225053
     },
     "geomupa_query": {
       "run_id": 49179946147,
