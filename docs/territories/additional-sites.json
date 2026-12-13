@@ -77,6 +77,24 @@
           "area_references.expanded_forest_inventory_ha",
           "vegetation_inventory"
         ]
+      },
+      {
+        "url": "https://www.gacetaoficial.gob.pa/storage/gacetas_historicos/gacetas/24652_2002.pdf#page=144",
+        "supports": [
+          "cadastral_references"
+        ]
+      },
+      {
+        "url": "https://www.prensa.com/economia/parque-publico-hotel-y-anfiteatro-forman-parte-de-los-planes-de-desarrollo-de-amador/",
+        "supports": [
+          "2026 planned intervention in parcels 10 and 11"
+        ]
+      },
+      {
+        "url": "https://www.caf.com/es/actualidad/noticias/amador-y-el-biomuseo-se-preparan-para-una-transformacion-integral/",
+        "supports": [
+          "2026 master plan and surveys pending"
+        ]
       }
     ],
     "registered_at": "2026-12-13",
@@ -116,6 +134,32 @@
         "Roystonea regia"
       ],
       "individual_tree_counts": null
+    },
+    "cadastral_references": {
+      "status": "historical_ids_confirmed_current_geometries_unverified",
+      "parcels": [
+        {
+          "parcel": 9,
+          "finca": 208998,
+          "area_ha": 2.941167
+        },
+        {
+          "parcel": 10,
+          "finca": 209003,
+          "area_ha": 3.071106
+        },
+        {
+          "parcel": 11,
+          "finca": 209008,
+          "area_ha": 4.607764
+        }
+      ],
+      "sum_ha": 10.620037,
+      "inventory_2026_ha": 10.7,
+      "difference_ha": 0.079963,
+      "difference_pct_of_inventory": 0.747318,
+      "source": "https://www.gacetaoficial.gob.pa/storage/gacetas_historicos/gacetas/24652_2002.pdf#page=144",
+      "warning": "Historic parcels; current boundaries, tenure, overlap, and inclusion in park require validation. No area-matching substitution."
     }
   }
 ]
