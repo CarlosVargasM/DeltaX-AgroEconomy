@@ -1,0 +1,44 @@
+name: Biomuseo FTW perimeter discovery
+on:
+  push:
+    branches: ['research/biomuseo-ftw']
+permissions:
+  contents: read
+jobs:
+  query:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install duckdb shapely pyproj
+      - name: Query only local FTW candidates
+        run: |
+          python research/biomuseo/ftw_parcels.py --bbox=-79.550,8.927,-79.540,8.937 --year=2025 --limit=1000 --out=biomuseo-ftw-candidates.geojson
+          python - <<'PY'
+          import json
+          from shapely.geometry import shape, Point
+          from pyproj import Transformer
+          from shapely.ops import transform
+          d=json.load(open('biomuseo-ftw-candidates.geojson'))
+          tr=Transformer.from_crs('EPSG:4326','EPSG:32617',always_xy=True).transform
+          p=transform(tr,Point(-79.544917,8.932083))
+          for f in d['features']:
+              g=transform(tr,shape(f['geometry']))
+              f['properties']['distance_m']=round(g.distance(p),2)
+              f['properties']['computed_area_ha']=round(g.area/10000,5)
+              f['properties']['covers_reference_point']=g.covers(p)
+          d['features'].sort(key=lambda f:f['properties']['distance_m'])
+          json.dump(d,open('biomuseo-ftw-candidates.geojson','w'),allow_nan=False)
+          print('FTW_RESULT_SUMMARY',json.dumps(d['metadata']))
+          for f in d['features'][:30]:
+              print('FTW_CANDIDATE',json.dumps(f,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: biomuseo-ftw-candidates
+          path: biomuseo-ftw-candidates.geojson
+          if-no-files-found: warn
