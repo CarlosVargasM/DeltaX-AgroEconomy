@@ -131,6 +131,18 @@
         "supports": [
           "reported public park project area 7.5 ha, not perimeter"
         ]
+      },
+      {
+        "url": "https://miambiente.gob.pa/proyecto-conjunto-fortalece-conservacion-de-arboles-del-parque-del-biomuseo-en-amador/?print=print",
+        "supports": [
+          "addition of seven hectares to the precinct"
+        ]
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/548767574",
+        "supports": [
+          "osm_expansion_candidate"
+        ]
       }
     ],
     "registered_at": "2026-12-13",
@@ -254,6 +266,23 @@
       "run_id": 49179946147,
       "features_found": 0,
       "status": "no_public_geometry_returned; municipal services require token"
+    },
+    "osm_expansion_candidate": {
+      "osm_way_id": 548767574,
+      "osm_version": 4,
+      "osm_timestamp": "2026-03-15T18:00:55Z",
+      "name": null,
+      "tag": "leisure=park",
+      "area_ha": 8.473601,
+      "distance_to_reference_point_m": 170.75,
+      "source": "https://www.openstreetmap.org/way/548767574",
+      "context_run_id": 49180519591,
+      "geometry_validation_run_id": 49180634096,
+      "status": "unverified_association",
+      "ready_for_mrv": false,
+      "preliminary_sum_ha": 10.881673,
+      "official_inventory_ha": 10.7,
+      "warning": "Area agreement and proximity alone do not establish the association. Await union topology and comparison with current official boundaries."
     }
   }
 ]
