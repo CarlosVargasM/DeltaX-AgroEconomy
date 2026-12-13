@@ -1,0 +1,19 @@
+name: Biomuseo spatial polygon discovery
+on:
+  push:
+    branches: ['research/biomuseo-local']
+permissions:
+  contents: read
+jobs:
+  query:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/biomuseo/local_lookup.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: biomuseo-local
+          path: biomuseo-local-*.*
+          if-no-files-found: warn
