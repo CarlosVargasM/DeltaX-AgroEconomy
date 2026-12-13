@@ -95,6 +95,18 @@
         "supports": [
           "2026 master plan and surveys pending"
         ]
+      },
+      {
+        "url": "https://www.gacetaoficial.gob.pa/storage/gacetas/2025/09/30376_C/GacetaNo_30376c_20250930.pdf#page=20",
+        "supports": [
+          "Amador context map; no parcel vertices"
+        ]
+      },
+      {
+        "url": "https://mupa.gob.pa/la-alcaldia-de-panama-lanza-geomupa-el-nuevo-portal-de-datos-abiertos-con-informacion-geoespacial-del-distrito/",
+        "supports": [
+          "municipal geospatial data portal"
+        ]
       }
     ],
     "registered_at": "2026-12-13",
@@ -160,6 +172,27 @@
       "difference_pct_of_inventory": 0.747318,
       "source": "https://www.gacetaoficial.gob.pa/storage/gacetas_historicos/gacetas/24652_2002.pdf#page=144",
       "warning": "Historic parcels; current boundaries, tenure, overlap, and inclusion in park require validation. No area-matching substitution."
+    },
+    "anati_query": {
+      "run_id": 49179699943,
+      "status": "completed_no_matches",
+      "target_fincas": [
+        208998,
+        209003,
+        209008
+      ],
+      "public_layers": [
+        {
+          "name": "FINCAS_MADRES",
+          "count": 0
+        },
+        {
+          "name": "PREDIOS_TITULADOS_MIGRADOS",
+          "count": 0
+        }
+      ],
+      "restricted_layer": "Fincas_tituladas_v1: HTTP/API 499 Token Required",
+      "verified_current_boundary": false
     }
   }
 ]
