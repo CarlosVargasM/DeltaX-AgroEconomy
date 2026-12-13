@@ -1,0 +1,1 @@
+import {summarize} from '../engine.mjs';import {scenario} from './engine.mjs';import assert from 'node:assert/strict';let r=summarize({period:'2027'}).totals;assert.equal(scenario(r,0,0,0).marginCents,r.marginCents);assert.ok(scenario(r,10,0,0).marginCents>r.marginCents);

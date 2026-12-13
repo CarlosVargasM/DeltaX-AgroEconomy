@@ -1,0 +1,1 @@
+export function scenario(r,p,y,c){const revenue=r.revenueCents*(1+p/100)*(1+y/100),cost=r.costCents*(1+c/100);return {revenueCents:revenue,costCents:cost,marginCents:revenue-cost}}
