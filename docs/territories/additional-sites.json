@@ -3,7 +3,7 @@
     "id": "PA-BIOMUSEO-01",
     "name": "Biomuseo – Museo de la Biodiversidad",
     "short_name": "Biomuseo",
-    "legal_name": null,
+    "legal_name": "Fundación Amador",
     "activity": "Conservación, educación ambiental y divulgación científica",
     "country": "PA",
     "location": "Calzada de Amador 136, Ancón, distrito de Panamá, provincia de Panamá",
@@ -14,7 +14,7 @@
     "reported_area_ha": 3,
     "area_scope": "Jardín botánico según estudio científico; no equivale a superficie predial delimitada",
     "area_status": "reported_not_delimited",
-    "territory_status": "boundary_pending",
+    "territory_status": "historical_candidate_only_current_boundary_pending",
     "territory_id": null,
     "memberCount": null,
     "site_type": "museum_botanical_garden",
@@ -63,8 +63,59 @@
         "supports": [
           "location"
         ]
+      },
+      {
+        "url": "https://www.gacetaoficial.gob.pa/storage/gacetas_historicos/gacetas/24652_2002.pdf#page=131",
+        "supports": [
+          "area_references.original_parcel_ha",
+          "historical_boundary_candidate"
+        ]
+      },
+      {
+        "url": "https://miambiente.gob.pa/proyecto-conjunto-fortalece-conservacion-de-arboles-del-parque-del-biomuseo-en-amador/",
+        "supports": [
+          "area_references.expanded_forest_inventory_ha",
+          "vegetation_inventory"
+        ]
       }
     ],
-    "registered_at": "2026-12-13"
+    "registered_at": "2026-12-13",
+    "area_references": {
+      "original_parcel_ha": 2.941167,
+      "original_garden_reported_ha": 3,
+      "expanded_forest_inventory_ha": 10.7,
+      "expansion_reported_ha": 7
+    },
+    "ready_for_mrv": false,
+    "historical_boundary_candidate": "biomuseo-historical-candidate.geojson",
+    "ftw_query": {
+      "edition": 2,
+      "year": 2025,
+      "bbox": [
+        -79.55,
+        8.927,
+        -79.54,
+        8.937
+      ],
+      "count": 0,
+      "truncated": false,
+      "run_id": 49179244283
+    },
+    "vegetation_inventory": {
+      "date": "2026-04-22",
+      "source": "https://miambiente.gob.pa/proyecto-conjunto-fortalece-conservacion-de-arboles-del-parque-del-biomuseo-en-amador/",
+      "species": [
+        "Ficus insipida",
+        "Tabebuia rosea",
+        "Enterolobium cyclocarpum",
+        "Sterculia apetala",
+        "Swietenia macrophylla",
+        "Tabebuia guayacan",
+        "Cocos nucifera",
+        "Livistona chinensis",
+        "Roystonea regia"
+      ],
+      "individual_tree_counts": null
+    }
   }
 ]

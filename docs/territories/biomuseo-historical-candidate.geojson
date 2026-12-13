@@ -1,0 +1,107 @@
+{
+  "type": "Feature",
+  "id": "PA-BIOMUSEO-01-historical-candidate",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -79.54605909,
+          8.93288867
+        ],
+        [
+          -79.54607348,
+          8.93279375
+        ],
+        [
+          -79.54562175,
+          8.93218665
+        ],
+        [
+          -79.5442755,
+          8.93063795
+        ],
+        [
+          -79.54403613,
+          8.93082485
+        ],
+        [
+          -79.5440237,
+          8.93089711
+        ],
+        [
+          -79.54405248,
+          8.93102979
+        ],
+        [
+          -79.54433884,
+          8.93208137
+        ],
+        [
+          -79.54456137,
+          8.93254618
+        ],
+        [
+          -79.54457153,
+          8.93256021
+        ],
+        [
+          -79.54459754,
+          8.93254158
+        ],
+        [
+          -79.54461013,
+          8.93255897
+        ],
+        [
+          -79.54458412,
+          8.9325776
+        ],
+        [
+          -79.54506655,
+          8.93324362
+        ],
+        [
+          -79.54519815,
+          8.93341864
+        ],
+        [
+          -79.54529373,
+          8.93343259
+        ],
+        [
+          -79.54603424,
+          8.93288794
+        ],
+        [
+          -79.54605909,
+          8.93288867
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "site_id": "PA-BIOMUSEO-01",
+    "status": "historical_unvalidated_not_for_mrv",
+    "source": "https://www.gacetaoficial.gob.pa/storage/gacetas_historicos/gacetas/24652_2002.pdf#page=131",
+    "source_pages": [
+      131,
+      132,
+      133
+    ],
+    "contract": "1193-01",
+    "parcel": "9",
+    "finca": "208998",
+    "plan": "80814-92630",
+    "official_area_ha": 2.941167,
+    "approximate_chord_area_ha": 2.9874325897,
+    "closure_error_m": 2.7341395,
+    "source_datum": "not_confirmed",
+    "assumed_crs": "EPSG:26717",
+    "output_crs": "EPSG:4326",
+    "method": "Reconstruct bearings and straight chord lengths; close with explicit extra segment; no adjustment. NAD27 UTM 17N assumed for spatial alignment only. Curved boundaries not reconstructed in this draft.",
+    "reference_point_inside": true,
+    "not_full_expanded_park": true,
+    "ready_for_mrv": false
+  }
+}
