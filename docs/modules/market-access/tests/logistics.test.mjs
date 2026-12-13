@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {marketPoints,osmPoints,route} from '../logistics.mjs';
+test('market points preserve conflicting coordinates and remove repeats',()=>{let a={marketId:'x',market:'X',lat:8,lon:-80};assert.equal(marketPoints([a,a,{...a,lat:9},{...a,lat:null}]).features.length,2)});
+test('OSM point categories and missing source data',()=>{const r=osmPoints({elements:[{type:'way',id:1,center:{lat:8,lon:-80},tags:{building:'warehouse'}}]});assert.equal(r.features[0].properties.category,'Almacén');assert.equal(r.features[0].properties.approximateCenter,true);assert.throws(()=>osmPoints({elements:[],remark:'timeout'}))});
+test('road km distinct from straight line',async()=>{const r=await route([-80,8],[-81,9],async()=>({ok:true,json:async()=>({code:'Ok',routes:[{distance:12500,duration:1200,geometry:{type:'LineString',coordinates:[[-80,8],[-81,9]]}}]})}));assert.equal(r.km,12.5);assert.equal(r.minutes,20)});

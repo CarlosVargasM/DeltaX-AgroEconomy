@@ -1,0 +1,15 @@
+name: MarketAccess engine verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.mjs
+      - run: node --check terminal.mjs
+      - run: node --input-type=module -e "import {countries,fetchResources} from './hdx-prices.mjs';let ok=0;for (const c of Object.keys(countries)){try{let r=await fetchResources(c);console.log(c,r.dataset,r.resources.length);if(r.resources.length)ok++}catch(e){console.error(c,e.message)}}if(!ok)throw Error('No se verificó ninguna fuente real');"
