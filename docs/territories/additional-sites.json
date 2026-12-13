@@ -14,7 +14,7 @@
     "reported_area_ha": 3,
     "area_scope": "Jardín botánico según estudio científico; no equivale a superficie predial delimitada",
     "area_status": "reported_not_delimited",
-    "territory_status": "historical_candidate_only_current_boundary_pending",
+    "territory_status": "osm_museum_and_garden_mapped_expanded_boundary_pending",
     "territory_id": null,
     "memberCount": null,
     "site_type": "museum_botanical_garden",
@@ -107,6 +107,18 @@
         "supports": [
           "municipal geospatial data portal"
         ]
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/687411132",
+        "supports": [
+          "osm_geometry.garden"
+        ]
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/74450873",
+        "supports": [
+          "osm_geometry.museum"
+        ]
       }
     ],
     "registered_at": "2026-12-13",
@@ -193,6 +205,40 @@
       ],
       "restricted_layer": "Fincas_tituladas_v1: HTTP/API 499 Token Required",
       "verified_current_boundary": false
+    },
+    "osm_geometry": {
+      "status": "mapped_museum_and_garden_verified_topology_not_expanded_park",
+      "run_id": 49180002937,
+      "source_ways": [
+        {
+          "id": 687411132,
+          "version": 4,
+          "timestamp": "2024-09-05T18:05:42Z",
+          "kind": "garden",
+          "area_ha": 2.408071536933139
+        },
+        {
+          "id": 74450873,
+          "version": 18,
+          "timestamp": "2024-09-05T18:05:42Z",
+          "kind": "museum",
+          "area_ha": 0.40733729363917726
+        }
+      ],
+      "union_area_ha": 2.4080715369331394,
+      "geometry_type": "Polygon",
+      "covers_reference_point": true,
+      "geometry_valid": true,
+      "union_file": "biomuseo-osm-union.geojson",
+      "source_file": "biomuseo-osm-features.geojson",
+      "license": "ODbL",
+      "attribution": "© OpenStreetMap contributors",
+      "expanded_park_coverage_verified": false
+    },
+    "geomupa_query": {
+      "run_id": 49179946147,
+      "features_found": 0,
+      "status": "no_public_geometry_returned; municipal services require token"
     }
   }
 ]
