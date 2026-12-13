@@ -1,0 +1,20 @@
+name: Biomuseo official cadastral discovery
+on:
+  push:
+    branches: ['research/biomuseo-anati']
+permissions:
+  contents: read
+jobs:
+  query:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public ANATI geometry layers by finca identifiers
+        run: python3 research/biomuseo/anati_lookup.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: biomuseo-anati
+          path: biomuseo-anati-*.*
+          if-no-files-found: warn
