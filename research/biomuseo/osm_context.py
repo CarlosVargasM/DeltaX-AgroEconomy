@@ -27,3 +27,17 @@ out.sort(key=lambda f:f["properties"]["distance_m"])
 result={"type":"FeatureCollection","features":out,"metadata":{"source":url,"bbox":bbox,"attribution":"© OpenStreetMap contributors","license":"ODbL","status":"context_only_no_automatic_boundary_selection"}}
 Path("biomuseo-osm-context.geojson").write_text(json.dumps(result,ensure_ascii=False))
 print("OSM_CONTEXT",json.dumps([f["properties"] for f in out],ensure_ascii=False))
+
+from shapely.ops import unary_union
+from shapely.geometry import shape
+byid={f["properties"]["osm_id"]:f for f in out}
+for id in (687411132,74450873,548767574,915910493):
+    if id not in byid:raise RuntimeError("Missing expected way "+str(id))
+    print("OSM_TARGET",json.dumps(byid[id],separators=(",",":"),ensure_ascii=False))
+core=unary_union([shape(byid[id]["geometry"]) for id in (687411132,74450873)])
+exp=shape(byid[548767574]["geometry"])
+convention=shape(byid[915910493]["geometry"])
+u=unary_union([core,exp])
+pg=transform(tr,u)
+report={"type":"Feature","id":"PA-BIOMUSEO-01-expanded-study-candidate","geometry":mapping(u),"properties":{"status":"provisional_unverified_park_association","ready_for_mrv":False,"source_ways":[687411132,74450873,548767574],"area_ha":pg.area/10000,"geometry_type":u.geom_type,"valid":u.is_valid,"gap_m":transform(tr,core).distance(transform(tr,exp)),"candidate_distance_to_convention_m":transform(tr,exp).distance(transform(tr,convention)),"candidate_centroid":[exp.centroid.x,exp.centroid.y],"inventory_area_ha":10.7,"difference_pct":100*(pg.area/10000-10.7)/10.7,"attribution":"© OpenStreetMap contributors","license":"ODbL"}}
+print("EXPANSION_CANDIDATE",json.dumps(report,separators=(",",":"),ensure_ascii=False))
