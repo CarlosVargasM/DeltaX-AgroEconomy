@@ -1,0 +1,52 @@
+name: Publish recovered WDI data
+on:
+  push:
+    paths: ['.github/workflows/wdi-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-wdi-snapshot
+          run-id: 49869147201
+          github-token: ${{ github.token }}
+          path: docs/data
+      - run: |
+          python - <<'PY'
+          import json,math
+          s=json.load(open('docs/data/wdi-snapshot.json'))
+          assert len(s['values'])==7
+          for m,a in s['values'].items():
+              assert set(a)=={'SLV','PER','DOM','PAN'}
+              for c,v in a.items():
+                  assert v and all(math.isfinite(x) for x in v.values())
+                  assert len(v)==s['coverage'][m][c]
+          print('WDI_OBSERVATIONS',sum(len(v) for a in s['values'].values() for v in a.values()))
+          PY
+      - run: npm install --no-save playwright && npx playwright install chromium
+      - name: Verify operational matrix with recovered data
+        run: |
+          python -m http.server 8765 --directory docs >/tmp/wdi-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          const b=await chromium.launch({headless:true,args:['--no-sandbox']});
+          try{
+            const p=await b.newPage();
+            await p.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await p.waitForFunction(()=>document.querySelector('#source')?.textContent.includes('Banco Mundial WDI CSV'));
+            const cells=await p.locator('#tbody tr td:not(:first-child)').allTextContents();
+            if(cells.length!==28||cells.some(x=>x.includes('Sin dato')||x.startsWith('—')))throw Error(JSON.stringify(cells));
+            console.log('WDI_MATRIX_OK',cells);
+          }finally{await b.close()}
+          JS
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/data/wdi-snapshot.json
+          git diff --cached --quiet || (git commit -m 'Publish verified WDI economic series' && git push origin main)
