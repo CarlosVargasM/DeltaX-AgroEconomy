@@ -1,0 +1,37 @@
+name: Publish verified WDI snapshot
+on:
+  push:
+    paths: ['.github/workflows/publish-wdi-snapshot.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-wdi-snapshot
+          run-id: 49869147201
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: docs/data
+      - run: |
+          python3 - <<'PY'
+          import json,math
+          s=json.load(open('docs/data/wdi-snapshot.json'))
+          assert s['source']=='World Bank WDI bulk CSV'
+          assert len(s['values'])==7
+          for m,cs in s['values'].items():
+              assert set(cs)=={'SLV','PER','DOM','PAN'}
+              for c,ys in cs.items():
+                  assert ys and all(math.isfinite(x) for x in ys.values())
+                  assert len(ys)==s['coverage'][m][c]
+          print('Verified observations:',sum(len(ys) for cs in s['values'].values() for ys in cs.values()))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/data/wdi-snapshot.json
+          git diff --cached --quiet || git commit -m 'Publish verified World Bank WDI snapshot'
+          git push
